@@ -125,4 +125,33 @@ test.describe("Cyber Nexus Website — Core E2E & Accessibility", () => {
     await page.goto("/");
     await expect(page.locator("h1")).toBeVisible();
   });
+
+  test("enforces Georgia headings, Times New Roman body, Courier New mono, and #080808 dark background", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const styles = await page.evaluate(() => {
+      const body = getComputedStyle(document.body);
+      const h1 = getComputedStyle(document.querySelector("h1")!);
+      const mono = getComputedStyle(document.querySelector(".font-mono")!);
+      return {
+        bodyBg: body.backgroundColor,
+        bodyFont: body.fontFamily,
+        h1Font: h1.fontFamily,
+        monoFont: mono.fontFamily,
+      };
+    });
+
+    expect(styles.bodyBg).toBe("rgb(8, 8, 8)");
+    expect(styles.h1Font.toLowerCase()).toContain("georgia");
+    expect(styles.bodyFont.toLowerCase()).toContain("times new roman");
+    expect(styles.monoFont.toLowerCase()).toContain("courier new");
+
+    await page.getByRole("button", { name: /Switch to light theme/i }).click();
+    const lightBg = await page.evaluate(
+      () => getComputedStyle(document.body).backgroundColor
+    );
+    expect(lightBg).toBe("rgb(248, 247, 250)");
+  });
 });

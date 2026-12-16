@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 import { SharedTransitionOverlay } from "@/components/transitions/SharedTransitionOverlay";
 
 export function DomainsGridTransition({ isMobile }: { isMobile: boolean }) {
-  const cols = isMobile ? 3 : 4;
-  const cells = Array.from({ length: cols * cols }, (_, i) => i);
-  const duration = isMobile ? 0.42 : 0.68;
+  const cols = isMobile ? 5 : 8;
+  const rows = 6;
+  const cells = Array.from({ length: cols * rows }, (_, i) => i);
+  const duration = isMobile ? 0.38 : 0.62;
 
   return (
     <SharedTransitionOverlay kind="domains">
@@ -21,14 +22,14 @@ export function DomainsGridTransition({ isMobile }: { isMobile: boolean }) {
         className="grid h-full w-full gap-px bg-border-subtle/35"
         style={{
           gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-          gridTemplateRows: `repeat(${cols}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
         }}
       >
         {cells.map((cell) => {
           const row = Math.floor(cell / cols);
           const col = cell % cols;
-          const delay = (row + col) * 0.028;
-          const isAccentCell = (row + col) % 3 === 0;
+          const delay = (row + col) * 0.018;
+          const isAccentCell = (row + col) % 4 === 0;
 
           return (
             <motion.div
