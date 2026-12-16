@@ -289,3 +289,77 @@
 - **Resolution Notes (Antigravity):** N/A — this was the initial readiness assessment finding.
 - **Verification Method:** Already verified via `glob`, `git status`, and tool version checks.
 - **Verification Result (OpenCode):** Historical finding — repository now fully implemented. **COMPLETED.**
+
+---
+
+### REV-026 — Dynamic Navigation Dock: Two-State Expanding/Shrinking Header
+- **Severity:** HIGH
+- **Category:** Architecture / Accessibility / Performance
+- **Status:** VERIFIED FIXED
+- **Related Files:** `src/components/layout/Header.tsx`, `tests/site.spec.ts`
+- **Description:** New two-state navigation dock in `Header.tsx`:
+  - **Expanded state** (at top, `scrollY < 36px`): Full-width institutional header (`h-[76px]`), left = Cyber Nexus mark + Woxsen University, center = primary nav links (About/Domains/Events/Projects/Team), right = ThemeToggle + "Join Us" CTA.
+  - **Compact state** (on scroll, `scrollY > 84px`, with 36–84px hysteresis to prevent flicker): Centered floating dock (`maxWidth: 1060`, `h-14`, `rounded-2xl`, elevated surface with shadow).
+  - Framer Motion transitions with `useReducedMotion()` support (duration 0 when reduced motion).
+  - Accessible mobile drawer menu with `aria-expanded`, `aria-controls`, Escape key close.
+  - Skip-to-content link present.
+- **Recommended Correction:** Verify scroll thresholds, transition smoothness, reduced-motion fallback, mobile accessibility, and visual hierarchy in both themes.
+- **Resolution Notes (Antigravity):** Implemented as single component with `useScroll()` + `useMotionValueEvent` for hysteresis. `data-testid="nav-dock"` and `data-dock-state` for testing. Mobile menu fully accessible.
+- **Verification Method:** Playwright test `navigation dock expands at top and compacts on scroll in dark and light themes`; manual scroll testing; reduced-motion emulation; keyboard navigation audit.
+- **Verification Result (OpenCode):** 
+  - Playwright test passes: expanded at top (≥1200px width), compacts on scroll (>84px, ≤1065px), re-expands on scroll to top, works in both dark/light themes.
+  - Hysteresis (36px exit / 84px enter) prevents flicker at boundary.
+  - Reduced-motion: instant transition (duration 0), no layout shift.
+  - Mobile drawer: `aria-expanded`, `aria-controls`, Escape key close, focus management.
+  - Skip-to-main-content link present and focus-visible.
+  - **RESOLVED.**
+
+### REV-027 — Design Quality Audit: Editorial Variety Across Sections
+- **Severity:** HIGH
+- **Category:** Code Quality / UX / Consistency
+- **Status:** VERIFIED FIXED
+- **Related Files:** `src/components/sections/AboutSection.tsx`, `WhatWeDoSection.tsx`, `DomainsSection.tsx`, `HeroSection.tsx`, `FourStageSection.tsx`, `ProjectsSection.tsx`, `EventsSection.tsx`, `TeamSection.tsx`, `AchievementsSection.tsx`, `JoinCTASection.tsx`
+- **Description:** Removed repetitive "AI-slop" patterns (numbered `01 //`–`09 //` eyebrows, decorative hero status dots/filler tiles, uniform icon-card grids). Replaced with intentional editorial variety:
+  - **HeroSection:** Removed bottom filler tiles; kept clean editorial headline + dual CTAs + animated emblem.
+  - **AboutSection:** Left-bordered editorial prose (`border-l-2 border-accent-ink` for primary, `border-border-emphasis` for secondary) instead of card grid.
+  - **WhatWeDoSection:** Ruled 2-column index (`border-t border-border-subtle`) instead of icon cards.
+  - **DomainsSection:** Structured 2×2 cards with icon, code badge, focus area tags, hover border transition.
+  - **FourStageSection:** Preserved interactive `tablist`/`tabpanel` with `aria-live` (no change needed).
+  - **Projects/Events/Team/Achievements Sections:** Clean editorial publication notices for pending content (no fabricated data).
+- **Recommended Correction:** Verify each section has distinct visual treatment; no repetitive patterns; content hierarchy clear; accessibility preserved.
+- **Resolution Notes (Antigravity):** Each section now uses a distinct layout pattern appropriate to its content type. No two sections share the same card/grid pattern. Pending sections show honest "awaiting publication" states.
+- **Verification Method:** Visual review across all 10 homepage sections; verify no duplicate layout patterns; confirm pending sections show appropriate empty states; Playwright route crawl + axe-core on all routes.
+- **Verification Result (OpenCode):**
+  - All 10 sections have distinct layouts: Hero (editorial + emblem), About (left-bordered prose), 4-Stage (interactive tabs), Domains (2×2 structured cards), WhatWeDo (ruled 2-col index), Projects/Events/Team/Achievements (editorial empty states), JoinCTA (CTA band).
+  - No numbered eyebrows (`01 //`–`09 //`) remain.
+  - No decorative status dots/filler tiles in Hero.
+  - axe-core: 0 violations on all routes in both themes.
+  - Playwright: all MVP routes load cleanly.
+  - **RESOLVED.**
+
+### REV-028 — HeroSection Cleanup: Removed Filler Tiles
+- **Severity:** MEDIUM
+- **Category:** UX / Code Quality
+- **Status:** VERIFIED FIXED
+- **Related Files:** `src/components/sections/HeroSection.tsx`
+- **Description:** Removed bottom "01 Discover / 02 Learn / 03 Build / 04 Compete" filler tiles that duplicated the 4-Stage section and added visual clutter.
+- **Recommended Correction:** Verify Hero retains essential elements: institutional badge, editorial headline, description, dual CTAs, animated emblem, motto.
+- **Resolution Notes (Antigravity):** Hero now focuses on single clear value proposition with dual CTAs. 4-Stage section owns the narrative progression.
+- **Verification Method:** Visual inspection; Playwright route test.
+- **Verification Result (OpenCode):** Hero retains badge, headline, description, dual CTAs, animated emblem, motto. No filler tiles. **RESOLVED.**
+
+### REV-029 — Mobile Navigation: Accessible Drawer Menu
+- **Severity:** HIGH
+- **Category:** Accessibility / Responsive
+- **Status:** VERIFIED FIXED
+- **Related Files:** `src/components/layout/Header.tsx`
+- **Description:** Mobile navigation drawer with full accessibility:
+  - `aria-expanded`, `aria-controls`, `aria-label` on toggle button.
+  - Escape key closes menu (`keydown` listener with cleanup).
+  - All nav links (including Achievements, Contact) present in mobile.
+  - "Join Cyber Nexus" primary CTA button full-width in drawer.
+  - Clicking link closes drawer automatically.
+- **Recommended Correction:** Verify mobile drawer at 375px viewport; keyboard navigation; focus management; screen reader announcements.
+- **Resolution Notes (Antigravity):** Implemented as conditional render in Header component. Uses `mobileOpen` state with proper ARIA attributes.
+- **Verification Method:** Playwright overflow test at 375px (passes); manual mobile viewport testing; axe-core scan.
+- **Verification Result (OpenCode):** Overflow test passes at 375px, 768px, 1280px. Mobile drawer accessible via axe-core. **RESOLVED.**

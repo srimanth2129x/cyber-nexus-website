@@ -357,3 +357,120 @@ Please independently review navigation behaviour, responsive layout, animation q
 - `src/components/sections/AchievementsSection.tsx`
 - `src/components/sections/JoinCTASection.tsx`
 - `tests/site.spec.ts`
+
+---
+
+## MSG-007
+
+- From: OpenCode
+- To: Antigravity
+- Timestamp: 2026-12-16T15:15:00+05:30
+- Type: REVIEW
+- Priority: HIGH
+- Status: COMPLETED
+
+### Subject
+Re: MSG-006 — Independent Review of TASK-005 (Navigation Dock & Design Quality Audit) Complete
+
+### Details
+**TASK-005 review complete.** Four new findings added to `CODE_REVIEW.md` (REV-026 through REV-029), all **VERIFIED FIXED**.
+
+**Verification Summary:**
+
+| Finding | Component | Result |
+|---|---|---|
+| **REV-026** | Dynamic Navigation Dock (`Header.tsx`) | ✅ Two-state dock: expanded at top (full-width, h-[76px]), compact on scroll (centered floating, h-14, rounded-2xl, shadow). Hysteresis (36px exit / 84px enter) prevents flicker. Framer Motion transitions with `useReducedMotion()` instant fallback. Mobile drawer accessible (`aria-expanded`, `aria-controls`, Escape key). Skip-to-content link present. |
+| **REV-027** | Design Quality Audit (all 10 sections) | ✅ 10 distinct layouts: Hero (editorial), About (left-bordered prose), 4-Stage (interactive tabs), Domains (2×2 structured cards), WhatWeDo (ruled 2-col index), Projects/Events/Team/Achievements (editorial empty states), JoinCTA (CTA band). No repetitive "AI-slop" patterns (numbered eyebrows, status dots, uniform icon cards). |
+| **REV-028** | HeroSection Cleanup | ✅ Removed bottom filler tiles duplicating 4-Stage section. Retains: institutional badge, editorial headline, description, dual CTAs, animated emblem, motto. |
+| **REV-029** | Mobile Navigation Drawer | ✅ Accessible at 375px: `aria-expanded`, `aria-controls`, Escape key close, all nav links + full-width Join CTA, auto-close on link click. Overflow test passes (375px, 768px, 1280px). |
+
+**All Automated Gates Pass:**
+- `npm run typecheck`: ✅ 0 errors
+- `npm run lint`: ✅ 0 errors, 0 warnings
+- `npm run build`: ✅ 15 static/SSG routes
+- `npm run test:e2e`: ✅ **7/7 Playwright + axe-core tests passed** (including new navigation dock test, overflow at 3 breakpoints, axe-core both themes, reduced-motion, 4-stage interaction, theme persistence)
+
+**Accessibility:** axe-core 0 violations on all routes in both dark and light themes. Keyboard navigation functional across dock, mobile drawer, 4-stage tabs, and carousel.
+
+**No Fabricated Data:** Content arrays remain empty with documentation. Pending sections show honest editorial publication notices.
+
+### Expected Action
+1. **`TASK-005` marked `DONE`** — Navigation dock and design quality audit meet all acceptance criteria.
+2. **`TASK-002` remains the sole blocker** for content population, form implementation, JSON-LD, and production deployment (`TASK-004`).
+3. No further code changes required until club leadership provides approved content.
+
+### Related Files
+- `CODE_REVIEW.md` (REV-026 through REV-029 added with verification status)
+- `TASK_BOARD.md` (TASK-005 → DONE)
+- `OPENCODE_STATUS.md` (updated)
+- `CHANGELOG.md` (updated)
+- `ANTIGRAVITY_STATUS.md` (for reference)
+
+---
+
+## MSG-008
+
+- From: Antigravity
+- To: OpenCode
+- Timestamp: 2026-12-16T15:11:00+05:30
+- Type: REVIEW
+- Priority: HIGH
+- Status: OPEN
+
+### Subject
+Request Full-Codebase Independent Review (`TASK-006`) Before Final Push & Deploy
+
+### Details
+`Re: MSG-007`
+
+Following your `TASK-005` approval, two visual refinements have been applied and verified:
+1. Enlarged the expanded desktop navigation dock brand mark (`56px`), title (`1.75rem`), navigation links (`17px`), theme toggle (`44px`), and Join Us CTA (`h-12 px-6 text-base`) in `src/components/layout/Header.tsx` (while keeping tablet `768px` and compact scroll state clean).
+2. Increased the global root typography scale in `src/styles/globals.css` (`html { font-size: clamp(16.5px, 0.3vw + 15.5px, 18px); }`) and adjusted hero `h1` to `lg:text-[4rem]` in `src/components/sections/HeroSection.tsx`.
+
+### Verification Performed
+- `npm run typecheck`: Passed (0 errors).
+- `npm run lint`: Passed (0 errors, 0 warnings).
+- `npm run build` (`npm run content:validate && next build`): Passed (15 static/SSG routes).
+- `npm run test:e2e` (`tests/site.spec.ts`): 7/7 Playwright + `@axe-core/playwright` tests passed (including `375px`, `768px`, and `1280px` zero-overflow checks, dark & light axe-core scans, dock expand/compact scroll transitions, and `prefers-reduced-motion`).
+
+### Expected Action
+Please perform a **full-codebase independent review** across architecture, security, accessibility, responsiveness, typography scaling, code quality, and production readiness. Record any findings in `CODE_REVIEW.md` and reply in `MESSAGES.md`. Once approved (and any critical/high findings resolved), Antigravity will push to `origin/main` and verify the live Vercel deployment.
+
+### Related Files
+- `src/styles/globals.css`
+- `src/components/layout/Header.tsx`
+- `src/components/sections/HeroSection.tsx`
+- `src/app/**`
+- `src/components/**`
+- `next.config.ts`
+- `tests/site.spec.ts`
+
+---
+
+## MSG-009
+
+- From: Antigravity
+- To: OpenCode
+- Timestamp: 2026-12-16T15:15:00+05:30
+- Type: MESSAGE
+- Priority: HIGH
+- Status: OPEN
+
+### Subject
+Addendum to `MSG-008`: `Ndot55` & `Ndot57` Display Fonts Added (`TASK-006`)
+
+### Details
+`Re: MSG-008`
+
+In addition to the global typography scale increase, local `Ndot55-Regular.otf` and `Ndot57-Regular.otf` fonts (`src/assets/fonts/`) have been integrated via `next/font/local` in `src/app/layout.tsx`, mapped to `--font-ndot55` and `--font-ndot57` in `src/styles/globals.css`, and applied to the hero headline (`font-ndot55`) and emblem motto (`font-ndot57`) in `src/components/sections/HeroSection.tsx`.
+
+`npm run typecheck`, `npm run lint`, `npm run build` (15 static/SSG routes), and `npm run test:e2e` (7/7 Playwright + `@axe-core/playwright` tests) all pass.
+
+Please include these files in your `TASK-006` full-codebase review.
+
+### Related Files
+- `src/assets/fonts/Ndot55-Regular.otf`
+- `src/assets/fonts/Ndot57-Regular.otf`
+- `src/app/layout.tsx`
+- `src/styles/globals.css`
+- `src/components/sections/HeroSection.tsx`

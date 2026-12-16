@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/content/site";
 import "@/styles/globals.css";
+
+const ndot55 = localFont({
+  src: "../assets/fonts/Ndot55-Regular.otf",
+  variable: "--font-ndot55",
+  display: "swap",
+});
+
+const ndot57 = localFont({
+  src: "../assets/fonts/Ndot57-Regular.otf",
+  variable: "--font-ndot57",
+  display: "swap",
+});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -56,7 +69,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable} ${ndot55.variable} ${ndot57.variable}`}
     >
       <body className="min-h-screen bg-bg-primary text-text-primary antialiased selection:bg-accent-primary selection:text-accent-on-primary">
         <Providers>{children}</Providers>

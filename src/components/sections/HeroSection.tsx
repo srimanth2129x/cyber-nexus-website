@@ -26,7 +26,7 @@ export function HeroSection() {
               {siteConfig.institution} · Student Technical Community
             </p>
 
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-[4.25rem] lg:leading-[1.04]">
+            <h1 className="mt-5 font-ndot55 text-4xl font-normal tracking-wide text-text-primary sm:text-5xl lg:text-[4rem] lg:leading-[1.08]">
               {siteConfig.tagline}
             </h1>
 
@@ -50,7 +50,7 @@ export function HeroSection() {
           <div className="lg:col-span-5">
             <div className="flex flex-col items-center justify-center rounded-2xl border border-border-subtle bg-bg-secondary/80 px-8 py-12">
               <CyberNexusMark animated className="h-40 w-40" />
-              <p className="mt-8 text-center font-mono text-xs uppercase tracking-[0.2em] text-text-secondary">
+              <p className="mt-8 text-center font-ndot57 text-sm uppercase tracking-[0.2em] text-text-secondary">
                 {siteConfig.motto}
               </p>
             </div>

@@ -67,10 +67,13 @@
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-ndot55: var(--font-ndot55), var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-ndot57: var(--font-ndot57), var(--font-space-grotesk), ui-sans-serif, sans-serif;
 }
 
 @layer base {
   html {
+    font-size: clamp(16.5px, 0.3vw + 15.5px, 18px);
     scroll-behavior: smooth;
   }
 

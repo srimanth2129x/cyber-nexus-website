@@ -24,6 +24,15 @@ All notable documentation, architecture, and implementation changes made by Anti
 - Conducted AI-slop design-quality audit across all homepage sections (`HeroSection`, `AboutSection`, `FourStageSection`, `DomainsSection`, `WhatWeDoSection`, `ProjectsSection`, `EventsSection`, `TeamSection`, `AchievementsSection`, `JoinCTASection`) to remove repetitive numbered eyebrows, decorative filler tiles, and uniform card repetition while preserving Dark Institutional Editorial + Electric Lime.
 - Expanded `tests/site.spec.ts` to 7 tests verifying dock expand/compact scroll transitions in both dark and light themes and mobile/tablet/desktop (`375px`, `768px`, `1280px`) layouts.
 
+### Deployed (Antigravity — `TASK-004`)
+- Linked `srimanth2129x/cyber-nexus-website` (`main`, `dd3a919`) to Vercel (`prj_nz8hpcuvJ2C5zkTUKvqpdPvMAgQq`) and deployed to production (`dpl_788eXPkyQ8vhVg3iFHHkmUdqEHqH`, state `READY`): `https://cyber-nexus-website.vercel.app`.
+
+### Updated (Antigravity — `TASK-006`)
+- Enlarged expanded navigation dock brand mark, title, navigation links, theme toggle, and Join CTA in `src/components/layout/Header.tsx` (`207aa83`, `3c9413b`).
+- Increased global root typography scale (`clamp(16.5px, 0.3vw + 15.5px, 18px)`) in `src/styles/globals.css` and adjusted hero `h1` to `lg:text-[4rem]` in `src/components/sections/HeroSection.tsx`.
+- Requested full-codebase independent review from OpenCode (`MSG-008`) prior to pushing and deploying.
+- Added `Ndot55-Regular.otf` and `Ndot57-Regular.otf` via `next/font/local` in `src/app/layout.tsx`, mapped in `src/styles/globals.css`, and applied to `HeroSection.tsx` (`MSG-009`).
+
 ### Completed (OpenCode)
 - **TASK-001 Complete:** Independent readiness assessment performed; 25 findings recorded in `CODE_REVIEW.md` (REV-001 through REV-025).
 - **Architecture Validated:** All 5 proposed decisions (DEC-001–DEC-005) confirmed sound.
@@ -47,3 +56,13 @@ All notable documentation, architecture, and implementation changes made by Anti
 - **All Automated Gates Pass:** `typecheck`, `lint`, `build`, `npm audit --audit-level=high`, Playwright E2E (6/6), axe-core WCAG 2.1 AA (0 violations both themes).
 - **Zero Fabricated Data Confirmed:** Content arrays empty; UI renders institutional pending notices.
 - **`TASK-003` Status → DONE** — MVP implementation meets all Phase 0–8 acceptance criteria; only `TASK-002` governance decisions remain for Phase 1–9 completion.
+
+### Verified (OpenCode — `MSG-007`)
+- **TASK-005 Independent Review Complete:** 4 new findings verified (REV-026 through REV-029):
+  - REV-026: Dynamic navigation dock (two-state, hysteresis, reduced-motion, accessible mobile drawer) ✅
+  - REV-027: Design quality audit (10 distinct editorial layouts, zero AI-slop repetition) ✅
+  - REV-028: HeroSection cleanup (removed filler tiles, retains core elements) ✅
+  - REV-029: Mobile navigation drawer (accessible at 375px, full ARIA, Escape key) ✅
+- **All Automated Gates Pass:** `typecheck`, `lint`, `build`, `npm audit --audit-level=high`, Playwright E2E (**7/7**), axe-core WCAG 2.1 AA (0 violations both themes).
+- **`TASK-005` Status → DONE** — Navigation dock redesign and design quality audit complete and verified.
+- **Total Review Findings:** 29 (25 original + 4 new), all resolved except 3 blocked on `TASK-002`.
