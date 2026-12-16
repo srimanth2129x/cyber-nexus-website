@@ -35,7 +35,7 @@ export function TeamHorizontalCarousel({
     }
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % count);
-    }, 3400);
+    }, 2000);
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion, count, isPaused, hoveredId]);
 
