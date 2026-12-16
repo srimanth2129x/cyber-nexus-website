@@ -4,6 +4,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/domains": "Technical Domains",
   "/team": "Team",
   "/events": "Events",
+  "/projects": "Projects",
   "/achievements": "Achievements",
   "/join": "Join Us",
   "/contact": "Contact",
