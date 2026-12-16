@@ -30,8 +30,8 @@ const TRANSITION_REGISTRY: Record<string, TransitionConfig> = {
   },
   "/domains": {
     kind: "domains",
-    durationMs: 750,
-    mobileDurationMs: 440,
+    durationMs: 880,
+    mobileDurationMs: 520,
   },
   "/events": {
     kind: "events",

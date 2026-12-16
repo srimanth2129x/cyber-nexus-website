@@ -6,12 +6,19 @@ import { SharedTransitionOverlay } from "@/components/transitions/SharedTransiti
 export function DomainsGridTransition({ isMobile }: { isMobile: boolean }) {
   const cols = isMobile ? 3 : 4;
   const cells = Array.from({ length: cols * cols }, (_, i) => i);
-  const duration = isMobile ? 0.36 : 0.56;
+  const duration = isMobile ? 0.42 : 0.68;
 
   return (
     <SharedTransitionOverlay kind="domains">
-      <div
-        className="grid h-full w-full gap-px bg-border-subtle/50"
+      <motion.div
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 0 }}
+        transition={{
+          duration: duration + 0.16,
+          delay: 0.08,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="grid h-full w-full gap-px bg-border-subtle/35"
         style={{
           gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
           gridTemplateRows: `repeat(${cols}, minmax(0, 1fr))`,
@@ -20,31 +27,29 @@ export function DomainsGridTransition({ isMobile }: { isMobile: boolean }) {
         {cells.map((cell) => {
           const row = Math.floor(cell / cols);
           const col = cell % cols;
-          const delay = (row + col) * 0.035;
+          const delay = (row + col) * 0.028;
           const isAccentCell = (row + col) % 3 === 0;
 
           return (
             <motion.div
               key={cell}
-              initial={{ opacity: 0.96, scale: 1 }}
-              animate={{
-                opacity: [0.96, isAccentCell ? 0.88 : 0.92, 0],
-                scale: [1, 0.985, 0.94],
-              }}
+              initial={{ opacity: 0.94 }}
+              animate={{ opacity: [0.94, isAccentCell ? 0.72 : 0.85, 0] }}
               transition={{
                 duration,
                 delay,
+                times: [0, 0.4, 1],
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={
                 isAccentCell
-                  ? "border border-accent-ink/30 bg-bg-elevated"
+                  ? "border border-accent-ink/25 bg-bg-elevated"
                   : "bg-bg-secondary"
               }
             />
           );
         })}
-      </div>
+      </motion.div>
     </SharedTransitionOverlay>
   );
 }
