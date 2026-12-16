@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/content/site";
-import { getEvents, getProjects } from "@/lib/content";
+import { getEvents } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.domainUrl ?? "https://example.invalid";
@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/domains",
     "/events",
-    "/projects",
     "/team",
     "/achievements",
     "/join",
@@ -29,11 +28,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const projectRoutes = getProjects().map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...eventRoutes, ...projectRoutes];
+  return [...staticRoutes, ...eventRoutes];
 }

@@ -6,7 +6,6 @@ const allRoutes = [
   "/domains",
   "/team",
   "/events",
-  "/projects",
   "/achievements",
   "/join",
   "/contact",
@@ -75,7 +74,7 @@ test.describe("Cyber Nexus — Unified Archain Curved Curtain Transition", () =>
     });
 
     await page.getByRole("button", { name: /Switch to light theme/i }).click();
-    await page.goto("/projects", { waitUntil: "domcontentloaded" });
+    await page.goto("/events", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("page-transition-overlay")).toHaveAttribute(
       "data-transition-kind",
       "archain-curtain"

@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/lib/content";
 import { ProjectCard } from "@/components/cards/ProjectCard";
 
@@ -21,13 +19,6 @@ export function ProjectsSection() {
               Technical work and applied prototypes built by the community.
             </p>
           </div>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-accent-ink underline decoration-border-emphasis underline-offset-4 hover:text-text-primary"
-          >
-            View all projects
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
         </div>
 
         {projects.length > 0 ? (

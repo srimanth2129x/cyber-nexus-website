@@ -7,7 +7,6 @@ const routes = [
   "/domains",
   "/team",
   "/events",
-  "/projects",
   "/achievements",
   "/join",
   "/contact",

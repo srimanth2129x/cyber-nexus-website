@@ -61,10 +61,10 @@ export default function DomainsPage() {
 
           <div className="mt-12 flex flex-wrap gap-4">
             <Button asChild variant="primary">
-              <Link href="/projects">Explore Labs &amp; Projects</Link>
+              <Link href="/events">View Workshops &amp; Events</Link>
             </Button>
             <Button asChild variant="secondary">
-              <Link href="/events">View Workshops &amp; Events</Link>
+              <Link href="/join">Join Cyber Nexus</Link>
             </Button>
           </div>
         </div>

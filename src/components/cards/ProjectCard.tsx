@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowUpRight, ExternalLink, GitBranch } from "lucide-react";
+import { ExternalLink, GitBranch } from "lucide-react";
 import type { ProjectItem } from "@/lib/schemas/content";
 import { Badge } from "@/components/ui/badge";
 
@@ -15,12 +14,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
         </div>
 
         <h3 className="mt-4 text-xl font-bold text-text-primary">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-accent-ink"
-          >
-            {project.title}
-          </Link>
+          {project.title}
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
           {project.summary}
@@ -39,13 +33,9 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 text-xs">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1 font-mono uppercase tracking-wider text-accent-ink hover:text-text-primary"
-        >
-          Case Study
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+        <span className="font-mono text-text-secondary">
+          {project.contributors.join(", ") || "Cyber Nexus"}
+        </span>
         <div className="flex items-center gap-3">
           {project.repoUrl && (
             <a
