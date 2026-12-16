@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Cyber Nexus Design Tokens — Tailwind CSS v4 CSS-First Configuration
+   Light theme defaults in :root (WCAG 2.1 AA compliant per REV-001),
+   Dark Institutional Editorial primary experience in .dark.
+   ========================================================================== */
+
+:root {
+  --bg-primary: #F8F7FA;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #EFECE6;
+
+  --accent-primary: #4A6600;
+  --accent-highlight: #3B5200;
+  --accent-on-primary: #FFFFFF;
+  --accent-ink: #4A6600;
+  --accent-surface: #E7F5B8;
+  --accent-surface-ink: #2E4000;
+
+  --text-primary: #120D1D;
+  --text-secondary: #524B61;
+
+  --border-subtle: #DCD7E5;
+  --border-emphasis: #8C849E;
+}
+
+.dark {
+  --bg-primary: #0B0614;
+  --bg-secondary: #171323;
+  --bg-elevated: #211B30;
+
+  --accent-primary: #B7F000;
+  --accent-highlight: #D4FF45;
+  --accent-on-primary: #0B0614;
+  --accent-ink: #B7F000;
+  --accent-surface: rgba(183, 240, 0, 0.12);
+  --accent-surface-ink: #D4FF45;
+
+  --text-primary: #F4F2F7;
+  --text-secondary: #A9A2B4;
+
+  --border-subtle: #393044;
+  --border-emphasis: #584D6B;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-elevated: var(--bg-elevated);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-highlight: var(--accent-highlight);
+  --color-accent-on-primary: var(--accent-on-primary);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-surface: var(--accent-surface);
+  --color-accent-surface-ink: var(--accent-surface-ink);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-emphasis: var(--border-emphasis);
+
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle institutional grid background */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-subtle) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-subtle) 45%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
