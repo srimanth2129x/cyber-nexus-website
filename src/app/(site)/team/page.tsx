@@ -1,8 +1,57 @@
 import type { Metadata } from "next";
 import { Users } from "lucide-react";
 import { getTeamMembers } from "@/lib/content";
+import type { TeamMember } from "@/lib/schemas/content";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TeamHorizontalCarousel } from "@/components/team/TeamHorizontalCarousel";
+
+const PREVIEW_CARDS: TeamMember[] = [
+  {
+    id: "preview-1",
+    name: "Card 01",
+    designation: "Role Placeholder",
+    department: "Cyber Nexus",
+    tier: "core",
+    bio: "Hover or focus this card to preview the role and description popout window.",
+    interests: ["Portrait Slot"],
+  },
+  {
+    id: "preview-2",
+    name: "Card 02",
+    designation: "Role Placeholder",
+    department: "Cyber Nexus",
+    tier: "core",
+    bio: "Hover or focus this card to preview the role and description popout window.",
+    interests: ["Portrait Slot"],
+  },
+  {
+    id: "preview-3",
+    name: "Card 03",
+    designation: "Role Placeholder",
+    department: "Cyber Nexus",
+    tier: "core",
+    bio: "Hover or focus this card to preview the role and description popout window.",
+    interests: ["Portrait Slot"],
+  },
+  {
+    id: "preview-4",
+    name: "Card 04",
+    designation: "Role Placeholder",
+    department: "Cyber Nexus",
+    tier: "core",
+    bio: "Hover or focus this card to preview the role and description popout window.",
+    interests: ["Portrait Slot"],
+  },
+  {
+    id: "preview-5",
+    name: "Card 05",
+    designation: "Role Placeholder",
+    department: "Cyber Nexus",
+    tier: "core",
+    bio: "Hover or focus this card to preview the role and description popout window.",
+    interests: ["Portrait Slot"],
+  },
+];
 
 export const metadata: Metadata = {
   title: "Team",
@@ -56,25 +105,33 @@ export default function TeamPage() {
               )}
             </div>
           ) : (
-            <div className="rounded-2xl border border-border-emphasis bg-bg-secondary p-8 sm:p-10">
-              <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-emphasis bg-bg-elevated text-accent-ink">
-                  <Users className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-accent-ink">
-                    PENDING APPROVAL
-                  </p>
-                  <h2 className="mt-1 text-xl font-bold text-text-primary">
-                    Public roster awaiting leadership confirmation
-                  </h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">
-                    Individual profiles, designations, photographs, and social
-                    links are published only after role verification and member
-                    consent are recorded by club leadership.
-                  </p>
+            <div className="space-y-10">
+              <div className="rounded-2xl border border-border-emphasis bg-bg-secondary p-6 sm:p-8">
+                <div className="flex items-start gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-emphasis bg-bg-elevated text-accent-ink">
+                    <Users className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-wider text-accent-ink">
+                      LAYOUT PREVIEW — AWAITING PORTRAITS
+                    </p>
+                    <h2 className="mt-1 text-xl font-bold text-text-primary">
+                      Horizontal carousel &amp; hover popout preview
+                    </h2>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">
+                      Plain placeholder cards are shown below to preview the
+                      carousel motion and hover popout. Verified member
+                      portraits, names, and roles will replace these cards once
+                      confirmed.
+                    </p>
+                  </div>
                 </div>
               </div>
+
+              <TeamHorizontalCarousel
+                members={PREVIEW_CARDS}
+                label="Team carousel layout preview"
+              />
             </div>
           )}
         </div>
