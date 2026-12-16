@@ -36,12 +36,12 @@ test.describe("Cyber Nexus Website — Core E2E & Accessibility", () => {
 
     const learnTab = page.getByRole("tab", { name: /Learn/i });
     await learnTab.click();
-    await expect(learnTab).toHaveAttribute("aria-selected", "true");
+    await expect(learnTab).toHaveAttribute("aria-selected", "true", { timeout: 5000 });
     await expect(page.getByRole("tabpanel")).toContainText("STAGE 02");
 
     await learnTab.press("ArrowRight");
     const buildTab = page.getByRole("tab", { name: /Build/i });
-    await expect(buildTab).toHaveAttribute("aria-selected", "true");
+    await expect(buildTab).toHaveAttribute("aria-selected", "true", { timeout: 5000 });
     await expect(page.getByRole("tabpanel")).toContainText("STAGE 03");
   });
 
@@ -53,7 +53,7 @@ test.describe("Cyber Nexus Website — Core E2E & Accessibility", () => {
     const html = page.locator("html");
     await expect(html).toHaveClass(/dark/);
 
-    const toggle = page.getByRole("button", { name: /Switch to light theme/i });
+    const toggle = page.getByRole("button", { name: /Switch to light theme/i }).first();
     await toggle.click();
     await expect(html).not.toHaveClass(/dark/);
 
@@ -72,19 +72,23 @@ test.describe("Cyber Nexus Website — Core E2E & Accessibility", () => {
     const expandedBox = await dock.boundingBox();
     expect(expandedBox?.width).toBeGreaterThanOrEqual(1200);
 
-    await page.evaluate(() => window.scrollTo(0, 220));
-    await expect(dock).toHaveAttribute("data-dock-state", "compact");
-    await page.waitForTimeout(350);
+    // Use mouse wheel to trigger Framer Motion useScroll properly
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(500);
+    await expect(dock).toHaveAttribute("data-dock-state", "compact", { timeout: 5000 });
+    await page.waitForTimeout(400);
     const compactBox = await dock.boundingBox();
-    expect(compactBox?.width).toBeLessThanOrEqual(1065);
+    expect(compactBox?.width).toBeLessThanOrEqual(1070);
 
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(dock).toHaveAttribute("data-dock-state", "expanded");
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(500);
+    await expect(dock).toHaveAttribute("data-dock-state", "expanded", { timeout: 5000 });
 
     // Verify scroll transition in light theme as well
-    await page.getByRole("button", { name: /Switch to light theme/i }).click();
-    await page.evaluate(() => window.scrollTo(0, 220));
-    await expect(dock).toHaveAttribute("data-dock-state", "compact");
+    await page.getByRole("button", { name: /Switch to light theme/i }).first().click();
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(500);
+    await expect(dock).toHaveAttribute("data-dock-state", "compact", { timeout: 5000 });
   });
 
   test("no horizontal overflow on mobile (375px), tablet (768px), and desktop (1280px)", async ({

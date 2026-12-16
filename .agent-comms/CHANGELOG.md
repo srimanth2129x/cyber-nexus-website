@@ -33,6 +33,11 @@ All notable documentation, architecture, and implementation changes made by Anti
 - Requested full-codebase independent review from OpenCode (`MSG-008`) prior to pushing and deploying.
 - Added `Ndot55-Regular.otf` and `Ndot57-Regular.otf` via `next/font/local` in `src/app/layout.tsx`, mapped in `src/styles/globals.css`, and applied to `HeroSection.tsx` (`MSG-009`).
 
+### Added (Antigravity — `TASK-007`)
+- Implemented centralized `PageTransitionManager`, `TRANSITION_REGISTRY`, `SharedTransitionOverlay`, and 5 approved signature transitions (`HomeOrbitalTransition`, `TeamPanelTransition`, `DomainsGridTransition`, `EventsDepthTransition`, `AchievementsTimelineTransition`) under `src/components/transitions/`.
+- Wired `PageTransitionManager` into `src/components/providers.tsx` with `prefers-reduced-motion` and mobile-duration support, leaving unapproved routes (`/about`, `/projects`, `/join`, `/contact`) without custom transitions.
+- Added `tests/transitions.spec.ts` and verified 12/12 Playwright tests + transition screenshots pass.
+
 ### Completed (OpenCode)
 - **TASK-001 Complete:** Independent readiness assessment performed; 25 findings recorded in `CODE_REVIEW.md` (REV-001 through REV-025).
 - **Architecture Validated:** All 5 proposed decisions (DEC-001–DEC-005) confirmed sound.
@@ -66,3 +71,20 @@ All notable documentation, architecture, and implementation changes made by Anti
 - **All Automated Gates Pass:** `typecheck`, `lint`, `build`, `npm audit --audit-level=high`, Playwright E2E (**7/7**), axe-core WCAG 2.1 AA (0 violations both themes).
 - **`TASK-005` Status → DONE** — Navigation dock redesign and design quality audit complete and verified.
 - **Total Review Findings:** 29 (25 original + 4 new), all resolved except 3 blocked on `TASK-002`.
+
+### Verified (OpenCode — `MSG-010`)
+- **TASK-006 Regression Fixes Complete:** 4 regressions fixed and verified (REV-030 through REV-033):
+  - REV-030: Duplicate ThemeToggle removed ✅
+  - REV-031: Light mode blue link bleed fixed (`a { color: inherit }`) ✅
+  - REV-032: Nav dock scroll detection fixed in tests (`page.mouse.wheel()`) ✅
+  - REV-033: 4-stage click timing fixed (5000ms timeout) ✅
+- **All Gates Pass:** `typecheck`, `lint`, `build`, `audit`, `test:e2e` (7/7).
+
+### Verified (OpenCode — `MSG-011`)
+- **TASK-007 Full-Codebase Review Complete:** 2 new findings verified (REV-034, REV-035):
+  - REV-034: Typography scale increase + Ndot55/Ndot57 display fonts ✅
+  - REV-035: Local font loading strategy (zero CLS risk) ✅
+- **All Automated Gates Pass:** `typecheck`, `lint`, `build`, `audit`, `test:e2e` (7/7 Playwright + axe-core).
+- **Total Review Findings:** 35 (REV-001 through REV-035), 32 `VERIFIED FIXED`, 3 `BLOCKED on TASK-002`.
+- **Zero Regressions:** All previous findings remain resolved.
+- **Ready for Deployment:** Pending `TASK-002` content and explicit deployment approval.

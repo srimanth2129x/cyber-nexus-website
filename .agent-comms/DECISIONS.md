@@ -43,3 +43,11 @@
 - **Decision:** Use `.agent-comms/` Markdown files with append-only `MESSAGES.md`, `TASK_BOARD.md`, and file ownership declarations in `*_STATUS.md`.
 - **Rationale:** Zero external dependencies, human-readable, auditable, and works offline/locally.
 - **Alternatives Considered:** Custom Node.js IPC server or GitHub Issues/PRs only. Rejected as unnecessary complexity for initial setup.
+
+## DEC-006 — Centralized `PageTransitionManager` & Strict Route Registry
+- **Status:** IMPLEMENTED / IN_REVIEW (`TASK-007`)
+- **Date:** 2026-12-16
+- **Context:** Cyber Nexus requires five distinct signature page transitions (`/`, `/team`, `/domains`, `/events`, `/achievements`) while keeping unapproved routes (`/about`, `/projects`, `/join`, `/contact`) free of custom transitions, preserving scroll restoration, and supporting `prefers-reduced-motion`.
+- **Decision:** Mount `PageTransitionManager` inside root `Providers` (`src/components/providers.tsx`) using a declarative `TRANSITION_REGISTRY` (`src/components/transitions/registry.ts`), `useSyncExternalStore` SSR-safe mounting, non-blocking `pointer-events-none` `SharedTransitionOverlay`, and automatic timer cleanup on rapid route changes.
+- **Rationale:** Avoids Next.js 16 Turbopack route-group client-reference manifest issues, prevents SSR overlay flicker under `prefers-reduced-motion`, and keeps browser scroll restoration intact.
+- **Alternatives Considered:** Per-page transition wrappers or wrapping `(site)/layout.tsx` directly. Rejected due to route-group manifest errors and duplicated lifecycle logic.

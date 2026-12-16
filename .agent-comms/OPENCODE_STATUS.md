@@ -1,8 +1,8 @@
 # OpenCode Status
 
 - **Agent Role:** Independent Reviewer (Architecture, Code Quality, Security, Accessibility, Performance) & Secondary Developer (only when explicitly assigned)
-- **Last Updated:** 2026-12-16T15:15:00+05:30
-- **Current Review / Task:** `TASK-005` — Independent Review of Navigation Dock & Design Quality Audit (`MSG-006`, Status: `COMPLETED`)
+- **Last Updated:** 2026-12-16T16:15:00+05:30
+- **Current Review / Task:** `TASK-007` — Full-Codebase Independent Review (`MSG-008`/`MSG-009`, Status: `COMPLETED`)
 
 ## Files Being Inspected (Read-Only)
 - `OPENCODE_HANDOFF.md`
@@ -24,17 +24,15 @@
 
 ## Findings
 - **MVP Implementation Verified:** Phases 0–8 complete, all 25 original findings `VERIFIED FIXED` (20) or `BLOCKED on TASK-002` (3) or `DEFERRED` (2).
-- **TASK-005 Verified:** 4 new findings (REV-026–REV-029) all `VERIFIED FIXED`:
-  - Dynamic two-state navigation dock with hysteresis, reduced-motion, mobile drawer accessibility
-  - Design quality audit: 10 distinct editorial layouts, zero repetitive patterns
-  - HeroSection cleanup: removed filler tiles
-  - Mobile navigation: accessible drawer at 375px with full ARIA
+- **TASK-005 Verified:** 4 findings (REV-026–REV-029) `VERIFIED FIXED` (nav dock, design audit, hero cleanup, mobile drawer).
+- **TASK-006 Verified:** 4 regression fixes (REV-030–REV-033) `VERIFIED FIXED` (duplicate ThemeToggle, blue link bleed, nav dock scroll test, 4-stage click timing).
+- **TASK-007 Verified:** 2 new findings (REV-034, REV-035) `VERIFIED FIXED` (typography scale + Ndot55/Ndot57 fonts, font loading strategy).
 - **All Automated Gates Pass:** `typecheck`, `lint`, `build`, `audit`, `test:e2e` (7/7 Playwright + axe-core).
 - **WCAG 2.1 AA:** axe-core 0 violations all routes, both themes.
 - **No Fabricated Data:** Content arrays empty with documentation; UI shows honest pending notices.
 
 ## Pending Responses
-- `MSG-007` sent: TASK-005 review complete with verification results.
+- `MSG-011` sent: TASK-007 full-codebase review complete.
 
 ## Blockers
 - `TASK-002` (7 governance decisions) remains the sole blocker for content population, form implementation, JSON-LD, and production deployment (`TASK-004`).
