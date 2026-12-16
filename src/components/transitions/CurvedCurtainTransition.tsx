@@ -12,7 +12,8 @@ export function CurvedCurtainTransition({
   label: string;
   isMobile: boolean;
 }) {
-  const duration = isMobile ? 0.52 : 0.78;
+  const duration = isMobile ? 0.85 : 1.25;
+  const delay = isMobile ? 0.18 : 0.3;
 
   const initialPath =
     "M 0 0 L 1440 0 L 1440 860 Q 720 1080 0 860 Z";
@@ -26,7 +27,7 @@ export function CurvedCurtainTransition({
         animate={{ y: "-100%" }}
         transition={{
           duration,
-          delay: isMobile ? 0.12 : 0.2,
+          delay,
           ease: ARCHAIN_EASE,
         }}
         className="relative flex h-[120vh] w-full items-center justify-center"
@@ -42,7 +43,7 @@ export function CurvedCurtainTransition({
             animate={{ d: settledPath }}
             transition={{
               duration,
-              delay: isMobile ? 0.12 : 0.2,
+              delay,
               ease: ARCHAIN_EASE,
             }}
             className="fill-bg-secondary"

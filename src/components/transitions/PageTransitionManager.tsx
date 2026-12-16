@@ -7,8 +7,8 @@ import { getRouteLabel } from "@/components/transitions/registry";
 import { CurvedCurtainTransition } from "@/components/transitions/CurvedCurtainTransition";
 
 const emptySubscribe = () => () => {};
-const DESKTOP_DURATION_MS = 980;
-const MOBILE_DURATION_MS = 640;
+const DESKTOP_DURATION_MS = 1550;
+const MOBILE_DURATION_MS = 1030;
 
 export function PageTransitionManager({
   children,

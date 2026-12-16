@@ -108,6 +108,10 @@ test.describe("Cyber Nexus Website — Core E2E & Accessibility", () => {
     page,
   }) => {
     await page.goto("/");
+    await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0, {
+      timeout: 3000,
+    });
+    await page.waitForTimeout(350);
     const darkScan = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
