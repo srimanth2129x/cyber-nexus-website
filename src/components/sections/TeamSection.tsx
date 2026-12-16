@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getTeamMembers } from "@/lib/content";
-import { TeamCarousel3D } from "@/components/team/TeamCarousel3D";
+import { TeamHorizontalCarousel } from "@/components/team/TeamHorizontalCarousel";
 import { cn } from "@/lib/utils";
 
 export function TeamSection() {
@@ -77,7 +77,7 @@ export function TeamSection() {
             </div>
 
             <div className="mt-8">
-              <TeamCarousel3D
+              <TeamHorizontalCarousel
                 key={activeGroup}
                 members={visibleMembers}
                 label={

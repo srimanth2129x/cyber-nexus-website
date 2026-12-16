@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Users } from "lucide-react";
 import { getTeamMembers } from "@/lib/content";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { TeamCarousel3D } from "@/components/team/TeamCarousel3D";
+import { TeamHorizontalCarousel } from "@/components/team/TeamHorizontalCarousel";
 
 export const metadata: Metadata = {
   title: "Team",
@@ -34,7 +34,7 @@ export default function TeamPage() {
                     Core Leadership
                   </h2>
                   <div className="mt-6">
-                    <TeamCarousel3D
+                    <TeamHorizontalCarousel
                       members={core}
                       label="Core leadership directory"
                     />
@@ -47,7 +47,7 @@ export default function TeamPage() {
                     Wider Team &amp; Division Leads
                   </h2>
                   <div className="mt-6">
-                    <TeamCarousel3D
+                    <TeamHorizontalCarousel
                       members={wider}
                       label="Wider team directory"
                     />
