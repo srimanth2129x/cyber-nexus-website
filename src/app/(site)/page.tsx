@@ -3,7 +3,6 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { FourStageSection } from "@/components/sections/FourStageSection";
 import { DomainsSection } from "@/components/sections/DomainsSection";
 import { WhatWeDoSection } from "@/components/sections/WhatWeDoSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { EventsSection } from "@/components/sections/EventsSection";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { AchievementsSection } from "@/components/sections/AchievementsSection";
@@ -17,7 +16,6 @@ export default function HomePage() {
       <FourStageSection />
       <DomainsSection />
       <WhatWeDoSection />
-      <ProjectsSection />
       <EventsSection />
       <TeamSection />
       <AchievementsSection />
