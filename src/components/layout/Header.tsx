@@ -86,30 +86,42 @@ export function Header() {
               "mx-auto flex items-center justify-between transition-[height,padding] duration-300 md:grid md:grid-cols-[1fr_auto_1fr]",
               isCompact
                 ? "h-14 px-4 sm:px-5"
-                : "h-[76px] px-4 sm:px-8 lg:px-12"
+                : "h-20 px-4 sm:h-24 sm:px-8 lg:px-12"
             )}
           >
             {/* LEFT: Brand Identity */}
             <Link
               href="/"
-              className="flex items-center gap-3 justify-self-start rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              className={cn(
+                "flex items-center justify-self-start rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink transition-[gap] duration-300",
+                isCompact ? "gap-2.5" : "gap-3 sm:gap-4"
+              )}
             >
               <CyberNexusMark
                 className={cn(
                   "shrink-0 transition-[width,height] duration-300",
-                  isCompact ? "h-7 w-7" : "h-8 w-8 sm:h-9 sm:w-9"
+                  isCompact ? "h-8 w-8" : "h-11 w-11 sm:h-14 sm:w-14"
                 )}
               />
               <div className="flex flex-col">
                 <span
                   className={cn(
                     "font-heading font-bold tracking-tight text-text-primary leading-none transition-[font-size] duration-300",
-                    isCompact ? "text-sm sm:text-base" : "text-base sm:text-lg"
+                    isCompact
+                      ? "text-base sm:text-lg"
+                      : "text-xl sm:text-2xl lg:text-[1.75rem]"
                   )}
                 >
                   {siteConfig.name}
                 </span>
-                <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-text-secondary leading-none">
+                <span
+                  className={cn(
+                    "font-mono uppercase tracking-[0.16em] text-text-secondary leading-none transition-[font-size,margin] duration-300",
+                    isCompact
+                      ? "mt-1 text-[10px]"
+                      : "mt-1.5 text-[10px] sm:text-xs"
+                  )}
+                >
                   {siteConfig.institution}
                 </span>
               </div>
