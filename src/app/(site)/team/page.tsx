@@ -128,6 +128,21 @@ export default function TeamPage() {
                 </div>
               </div>
 
+              <div className="mx-auto max-w-2xl text-center">
+                <p className="font-mono text-xs uppercase tracking-wider text-accent-ink">
+                  ABOUT US
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-text-primary sm:text-3xl">
+                  The people behind Cyber Nexus
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-text-secondary">
+                  Cyber Nexus is Woxsen University&apos;s student-led
+                  cybersecurity community. Our officers, division leads, and
+                  contributors collaborate across workshops, hands-on security
+                  research, and CTF competitions.
+                </p>
+              </div>
+
               <TeamHorizontalCarousel
                 members={PREVIEW_CARDS}
                 label="Team carousel layout preview"
