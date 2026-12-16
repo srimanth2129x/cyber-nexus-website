@@ -2,18 +2,13 @@
 
 import * as React from "react";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  resolveTransition,
-  type TransitionKind,
-} from "@/components/transitions/registry";
-import { HomeOrbitalTransition } from "@/components/transitions/effects/HomeOrbitalTransition";
-import { TeamPanelTransition } from "@/components/transitions/effects/TeamPanelTransition";
-import { DomainsGridTransition } from "@/components/transitions/effects/DomainsGridTransition";
-import { EventsDepthTransition } from "@/components/transitions/effects/EventsDepthTransition";
-import { AchievementsTimelineTransition } from "@/components/transitions/effects/AchievementsTimelineTransition";
+import { useReducedMotion } from "framer-motion";
+import { getRouteLabel } from "@/components/transitions/registry";
+import { CurvedCurtainTransition } from "@/components/transitions/CurvedCurtainTransition";
 
 const emptySubscribe = () => () => {};
+const DESKTOP_DURATION_MS = 980;
+const MOBILE_DURATION_MS = 640;
 
 export function PageTransitionManager({
   children,
@@ -38,16 +33,14 @@ export function PageTransitionManager({
     setIsSettled(false);
   }
 
-  const config =
-    mounted && !prefersReducedMotion ? resolveTransition(pathname) : null;
+  const shouldAnimate = mounted && !prefersReducedMotion;
+  const isMobile =
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 767px)").matches;
 
   React.useEffect(() => {
-    if (!config) return;
-    const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
-    const duration = isMobileViewport
-      ? config.mobileDurationMs
-      : config.durationMs;
-
+    if (!shouldAnimate) return;
+    const duration = isMobile ? MOBILE_DURATION_MS : DESKTOP_DURATION_MS;
     const timer = window.setTimeout(() => {
       setIsSettled(true);
     }, duration);
@@ -55,10 +48,10 @@ export function PageTransitionManager({
     return () => {
       window.clearTimeout(timer);
     };
-  }, [config, cycleId]);
+  }, [shouldAnimate, isMobile, cycleId]);
 
-  const activeKind: TransitionKind =
-    config && !isSettled ? config.kind : "none";
+  const activeKind = shouldAnimate && !isSettled ? "archain-curtain" : "none";
+  const routeLabel = getRouteLabel(pathname);
 
   return (
     <div
@@ -66,35 +59,14 @@ export function PageTransitionManager({
       data-active-transition={activeKind}
       data-route={pathname}
     >
-      {activeKind !== "none" && (
-        <React.Fragment key={cycleId}>
-          {activeKind === "home" && <HomeOrbitalTransition isMobile={false} />}
-          {activeKind === "team" && <TeamPanelTransition isMobile={false} />}
-          {activeKind === "domains" && (
-            <DomainsGridTransition isMobile={false} />
-          )}
-          {activeKind === "events" && <EventsDepthTransition isMobile={false} />}
-          {activeKind === "achievements" && (
-            <AchievementsTimelineTransition isMobile={false} />
-          )}
-        </React.Fragment>
+      {activeKind === "archain-curtain" && (
+        <CurvedCurtainTransition
+          key={cycleId}
+          label={routeLabel}
+          isMobile={isMobile}
+        />
       )}
-
-      {activeKind === "events" ? (
-        <motion.div
-          key={`events-depth-${cycleId}`}
-          initial={{ opacity: 0.78, scale: 0.965 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: 0.55,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          {children}
-        </motion.div>
-      ) : (
-        children
-      )}
+      {children}
     </div>
   );
 }

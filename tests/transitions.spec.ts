@@ -1,34 +1,31 @@
 import { test, expect } from "@playwright/test";
 
-const approvedRoutes = [
-  { route: "/", kind: "home", screenshot: "home-orbital.png" },
-  { route: "/team", kind: "team", screenshot: "team-panels.png" },
-  { route: "/domains", kind: "domains", screenshot: "domains-grid.png" },
-  { route: "/events", kind: "events", screenshot: "events-depth.png" },
-  {
-    route: "/achievements",
-    kind: "achievements",
-    screenshot: "achievements-timeline.png",
-  },
+const allRoutes = [
+  "/",
+  "/about",
+  "/domains",
+  "/team",
+  "/events",
+  "/projects",
+  "/achievements",
+  "/join",
+  "/contact",
 ];
 
-const unapprovedRoutes = ["/about", "/projects", "/join", "/contact"];
-
-test.describe("Cyber Nexus — Signature Page Transitions", () => {
-  test("all five approved transitions trigger, settle, and capture screenshots", async ({
+test.describe("Cyber Nexus — Unified Archain Curved Curtain Transition", () => {
+  test("triggers Archain curved curtain transition across all routes and settles cleanly", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    for (const item of approvedRoutes) {
-      await page.goto(item.route, { waitUntil: "domcontentloaded" });
+    for (const route of allRoutes) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
       const overlay = page.getByTestId("page-transition-overlay");
-      await expect(overlay).toHaveAttribute("data-transition-kind", item.kind);
-      await page.waitForTimeout(160);
-      await page.screenshot({
-        path: `test-results/transitions/${item.screenshot}`,
-      });
-      await expect(overlay).toHaveCount(0, { timeout: 2000 });
+      await expect(overlay).toHaveAttribute(
+        "data-transition-kind",
+        "archain-curtain"
+      );
+      await expect(overlay).toHaveCount(0, { timeout: 2500 });
       await expect(
         page.getByTestId("page-transition-manager")
       ).toHaveAttribute("data-active-transition", "none");
@@ -36,41 +33,25 @@ test.describe("Cyber Nexus — Signature Page Transitions", () => {
     }
   });
 
-  test("unapproved routes do not trigger custom transitions", async ({
+  test("browser back, forward, and reload trigger unified transition cleanly", async ({
     page,
   }) => {
-    await page.goto("/team");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0, {
-      timeout: 2000,
-    });
-
-    for (const route of unapprovedRoutes) {
-      await page.goto(route);
-      await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0);
-      await expect(
-        page.getByTestId("page-transition-manager")
-      ).toHaveAttribute("data-active-transition", "none");
-      await expect(page.locator("h1")).toBeVisible();
-    }
-  });
-
-  test("browser back and forward navigation works across approved and unapproved routes", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0, {
-      timeout: 2000,
+      timeout: 2500,
     });
 
     await page.getByRole("link", { name: "Domains" }).first().click();
     await expect(page).toHaveURL(/\/domains$/);
     await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0, {
-      timeout: 2000,
+      timeout: 2500,
     });
 
     await page.getByRole("link", { name: "About" }).first().click();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0);
+    await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0, {
+      timeout: 2500,
+    });
 
     await page.goBack();
     await expect(page).toHaveURL(/\/domains$/);
@@ -88,19 +69,19 @@ test.describe("Cyber Nexus — Signature Page Transitions", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 800 });
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0, {
-      timeout: 2000,
+      timeout: 2500,
     });
 
     await page.getByRole("button", { name: /Switch to light theme/i }).click();
-    await page.goto("/achievements");
+    await page.goto("/projects", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("page-transition-overlay")).toHaveAttribute(
       "data-transition-kind",
-      "achievements"
+      "archain-curtain"
     );
     await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0, {
-      timeout: 2000,
+      timeout: 2500,
     });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth
@@ -112,8 +93,8 @@ test.describe("Cyber Nexus — Signature Page Transitions", () => {
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    for (const item of approvedRoutes) {
-      await page.goto(item.route);
+    for (const route of ["/", "/domains", "/about", "/team"]) {
+      await page.goto(route);
       await expect(page.getByTestId("page-transition-overlay")).toHaveCount(0);
       await expect(
         page.getByTestId("page-transition-manager")

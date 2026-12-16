@@ -1,53 +1,27 @@
-export type TransitionKind =
-  | "home"
-  | "team"
-  | "domains"
-  | "events"
-  | "achievements"
-  | "none";
-
-export interface TransitionConfig {
-  kind: Exclude<TransitionKind, "none">;
-  durationMs: number;
-  mobileDurationMs: number;
-}
-
-/**
- * Approved route-to-transition registry.
- * Unapproved routes (/about, /projects, /join, /contact, etc.) intentionally
- * resolve to "none" and receive no custom transition.
- */
-const TRANSITION_REGISTRY: Record<string, TransitionConfig> = {
-  "/": {
-    kind: "home",
-    durationMs: 950,
-    mobileDurationMs: 550,
-  },
-  "/team": {
-    kind: "team",
-    durationMs: 700,
-    mobileDurationMs: 420,
-  },
-  "/domains": {
-    kind: "domains",
-    durationMs: 880,
-    mobileDurationMs: 520,
-  },
-  "/events": {
-    kind: "events",
-    durationMs: 620,
-    mobileDurationMs: 380,
-  },
-  "/achievements": {
-    kind: "achievements",
-    durationMs: 850,
-    mobileDurationMs: 480,
-  },
+const ROUTE_LABELS: Record<string, string> = {
+  "/": "Cyber Nexus",
+  "/about": "About",
+  "/domains": "Technical Domains",
+  "/team": "Team",
+  "/events": "Events",
+  "/projects": "Projects",
+  "/achievements": "Achievements",
+  "/join": "Join Us",
+  "/contact": "Contact",
+  "/privacy": "Privacy Policy",
+  "/accessibility": "Accessibility",
 };
 
-export function resolveTransition(pathname: string): TransitionConfig | null {
-  const normalized = pathname !== "/" && pathname.endsWith("/")
-    ? pathname.slice(0, -1)
-    : pathname;
-  return TRANSITION_REGISTRY[normalized] ?? null;
+export function getRouteLabel(pathname: string): string {
+  const normalized =
+    pathname !== "/" && pathname.endsWith("/")
+      ? pathname.slice(0, -1)
+      : pathname;
+
+  if (ROUTE_LABELS[normalized]) {
+    return ROUTE_LABELS[normalized];
+  }
+  if (normalized.startsWith("/events/")) return "Event Details";
+  if (normalized.startsWith("/projects/")) return "Project Case Study";
+  return "Cyber Nexus";
 }
