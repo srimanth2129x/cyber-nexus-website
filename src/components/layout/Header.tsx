@@ -100,7 +100,7 @@ export function Header() {
               <CyberNexusMark
                 className={cn(
                   "shrink-0 transition-[width,height] duration-300",
-                  isCompact ? "h-8 w-8" : "h-11 w-11 sm:h-14 sm:w-14"
+                  isCompact ? "h-8 w-8" : "h-10 w-10 lg:h-14 lg:w-14"
                 )}
               />
               <div className="flex flex-col">
@@ -108,8 +108,8 @@ export function Header() {
                   className={cn(
                     "font-heading font-bold tracking-tight text-text-primary leading-none transition-[font-size] duration-300",
                     isCompact
-                      ? "text-base sm:text-lg"
-                      : "text-xl sm:text-2xl lg:text-[1.75rem]"
+                      ? "text-base lg:text-lg"
+                      : "text-lg lg:text-[1.75rem]"
                   )}
                 >
                   {siteConfig.name}
@@ -119,7 +119,7 @@ export function Header() {
                     "font-mono uppercase tracking-[0.16em] text-text-secondary leading-none transition-[font-size,margin] duration-300",
                     isCompact
                       ? "mt-1 text-[10px]"
-                      : "mt-1.5 text-[10px] sm:text-xs"
+                      : "mt-1.5 text-[10px] lg:text-xs"
                   )}
                 >
                   {siteConfig.institution}
@@ -130,7 +130,10 @@ export function Header() {
             {/* CENTER: Primary Navigation Links */}
             <nav
               aria-label="Primary navigation"
-              className="hidden items-center justify-self-center gap-1 md:flex"
+              className={cn(
+                "hidden items-center justify-self-center transition-[gap] duration-300 md:flex",
+                isCompact ? "gap-0.5 lg:gap-1" : "gap-1 lg:gap-2.5"
+              )}
             >
               {siteConfig.navLinks.map((link) => {
                 const active =
@@ -140,7 +143,10 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors lg:px-3.5",
+                      "rounded-lg font-medium transition-all duration-200",
+                      isCompact
+                        ? "px-2.5 py-1.5 text-sm lg:px-3"
+                        : "px-2.5 py-1.5 text-sm lg:px-4 lg:py-2 lg:text-[17px]",
                       active
                         ? "bg-bg-elevated text-accent-ink"
                         : "text-text-secondary hover:bg-bg-elevated/70 hover:text-text-primary"
@@ -154,12 +160,23 @@ export function Header() {
             </nav>
 
             {/* RIGHT: Theme Switcher & Join CTA */}
-            <div className="hidden items-center justify-self-end gap-2.5 md:flex">
-              <ThemeToggle className={isCompact ? "h-9 w-9" : "h-10 w-10"} />
+            <div
+              className={cn(
+                "hidden items-center justify-self-end transition-[gap] duration-300 md:flex",
+                isCompact ? "gap-2 lg:gap-2.5" : "gap-2 lg:gap-3.5"
+              )}
+            >
+              <ThemeToggle
+                className={cn(
+                  "transition-[width,height] duration-300",
+                  isCompact ? "h-9 w-9" : "h-9 w-9 lg:h-11 lg:w-11 lg:[&_svg]:h-5 lg:[&_svg]:w-5"
+                )}
+              />
               <Button
                 asChild
                 variant="primary"
                 size={isCompact ? "sm" : "md"}
+                className={!isCompact ? "lg:h-12 lg:px-6 lg:text-base lg:rounded-xl" : undefined}
               >
                 <Link href="/join">Join Us</Link>
               </Button>
