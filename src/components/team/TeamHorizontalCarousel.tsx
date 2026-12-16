@@ -24,13 +24,24 @@ export function TeamHorizontalCarousel({
 }: TeamHorizontalCarouselProps) {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
+  const [isPaused, setIsPaused] = React.useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  const count = members.length;
+
+  React.useEffect(() => {
+    if (prefersReducedMotion || count <= 1 || isPaused || hoveredId !== null) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, count, isPaused, hoveredId]);
 
   if (members.length === 0) {
     return null;
   }
-
-  const count = members.length;
 
   function goPrev() {
     setActiveIndex((prev) => (prev - 1 + count) % count);
@@ -78,6 +89,14 @@ export function TeamHorizontalCarousel({
       aria-label={label}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
       className="relative rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink"
     >
       <div className="sr-only" aria-live="polite">
@@ -187,22 +206,34 @@ export function TeamHorizontalCarousel({
               );
             })}
           </motion.div>
+
+          {count > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous team member"
+                className="absolute left-2 sm:left-4 top-1/2 z-30 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-emphasis bg-bg-secondary/90 text-text-primary shadow-lg backdrop-blur-sm transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next team member"
+                className="absolute right-2 sm:right-4 top-1/2 z-30 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-emphasis bg-bg-secondary/90 text-text-primary shadow-lg backdrop-blur-sm transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </>
+          )}
         </div>
       )}
 
       {count > 1 && (
-        <div className="mt-4 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Previous team member"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-emphasis bg-bg-secondary text-text-primary transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-
+        <div className="mt-2 flex items-center justify-center">
           <div
-            className="flex items-center gap-2"
+            className="flex items-center gap-1.5"
             role="tablist"
             aria-label="Select team member"
           >
@@ -215,23 +246,14 @@ export function TeamHorizontalCarousel({
                 aria-label={`View ${member.name}`}
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "h-2.5 rounded-full transition-all cursor-pointer",
+                  "h-1.5 rounded-full transition-all cursor-pointer",
                   idx === activeIndex
-                    ? "w-8 bg-accent-primary"
-                    : "w-2.5 bg-border-emphasis hover:bg-text-secondary"
+                    ? "w-4 bg-accent-primary"
+                    : "w-1.5 bg-border-emphasis hover:bg-text-secondary"
                 )}
               />
             ))}
           </div>
-
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Next team member"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-emphasis bg-bg-secondary text-text-primary transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
         </div>
       )}
     </div>

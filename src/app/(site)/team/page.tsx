@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Users } from "lucide-react";
 import { getTeamMembers } from "@/lib/content";
 import type { TeamMember } from "@/lib/schemas/content";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -106,28 +105,6 @@ export default function TeamPage() {
             </div>
           ) : (
             <div className="space-y-10">
-              <div className="rounded-2xl border border-border-emphasis bg-bg-secondary p-6 sm:p-8">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-emphasis bg-bg-elevated text-accent-ink">
-                    <Users className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-accent-ink">
-                      LAYOUT PREVIEW — AWAITING PORTRAITS
-                    </p>
-                    <h2 className="mt-1 text-xl font-bold text-text-primary">
-                      Horizontal carousel &amp; hover popout preview
-                    </h2>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">
-                      Plain placeholder cards are shown below to preview the
-                      carousel motion and hover popout. Verified member
-                      portraits, names, and roles will replace these cards once
-                      confirmed.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
               <div className="mx-auto max-w-2xl text-center">
                 <p className="font-mono text-xs uppercase tracking-wider text-accent-ink">
                   ABOUT US
