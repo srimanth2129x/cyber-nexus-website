@@ -26,7 +26,7 @@ export function HeroSection() {
               {siteConfig.institution} · Student Technical Community
             </p>
 
-            <h1 className="mt-5 font-ndot55 text-4xl font-normal tracking-wide text-text-primary sm:text-5xl lg:text-[4rem] lg:leading-[1.08]">
+            <h1 className="mt-5 font-sans text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
               {siteConfig.tagline}
             </h1>
 
