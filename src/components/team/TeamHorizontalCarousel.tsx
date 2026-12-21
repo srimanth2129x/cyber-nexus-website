@@ -25,7 +25,16 @@ export function TeamHorizontalCarousel({
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
   const [isPaused, setIsPaused] = React.useState(false);
+  const [isMobileViewport, setIsMobileViewport] = React.useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobileViewport(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const count = members.length;
 
@@ -123,7 +132,7 @@ export function TeamHorizontalCarousel({
           ))}
         </div>
       ) : (
-        <div className="relative overflow-hidden py-10 sm:py-14">
+        <div className="relative overflow-hidden py-8 sm:py-14">
           {/* Subtle rotating circular text backdrop inspired by editorial horizontal carousels */}
           <div
             aria-hidden="true"
@@ -131,7 +140,7 @@ export function TeamHorizontalCarousel({
           >
             <motion.svg
               viewBox="0 0 360 360"
-              className="h-[360px] w-[360px] sm:h-[430px] sm:w-[430px] text-text-secondary"
+              className="h-[290px] w-[290px] sm:h-[430px] sm:w-[430px] text-text-secondary"
               animate={{ rotate: 360 }}
               transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
             >
@@ -159,7 +168,7 @@ export function TeamHorizontalCarousel({
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.18}
             onDragEnd={handleDragEnd}
-            className="relative mx-auto flex min-h-[450px] sm:min-h-[490px] max-w-5xl items-center justify-center touch-pan-y"
+            className="relative mx-auto flex min-h-[370px] sm:min-h-[490px] max-w-5xl items-center justify-center touch-pan-y"
           >
             {members.map((member, idx) => {
               const offset = getRelativeOffset(idx);
@@ -167,6 +176,7 @@ export function TeamHorizontalCarousel({
               const isVisible = absOffset <= 2;
               const isActive = offset === 0;
               const isPopoutOpen = hoveredId === member.id;
+              const stepX = isMobileViewport ? 185 : 280;
 
               if (!isVisible) return null;
 
@@ -175,7 +185,7 @@ export function TeamHorizontalCarousel({
                   key={member.id}
                   initial={false}
                   animate={{
-                    x: offset * 280,
+                    x: offset * stepX,
                     scale: isActive ? 1 : absOffset === 1 ? 0.84 : 0.7,
                     opacity: isActive ? 1 : absOffset === 1 ? 0.62 : 0.28,
                     zIndex: isPopoutOpen ? 30 : 15 - absOffset,
@@ -188,7 +198,7 @@ export function TeamHorizontalCarousel({
                   }}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    "absolute w-[280px] sm:w-[320px] select-none",
+                    "absolute w-[236px] sm:w-[320px] select-none",
                     isActive ? "cursor-default" : "cursor-pointer"
                   )}
                 >
@@ -213,7 +223,7 @@ export function TeamHorizontalCarousel({
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous team member"
-                className="absolute left-2 sm:left-4 top-1/2 z-30 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-emphasis bg-bg-secondary/90 text-text-primary shadow-lg backdrop-blur-sm transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
+                className="absolute left-1 sm:left-4 top-1/2 z-30 -translate-y-1/2 inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-border-emphasis bg-bg-secondary/90 text-text-primary shadow-lg backdrop-blur-sm transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -221,7 +231,7 @@ export function TeamHorizontalCarousel({
                 type="button"
                 onClick={goNext}
                 aria-label="Next team member"
-                className="absolute right-2 sm:right-4 top-1/2 z-30 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-emphasis bg-bg-secondary/90 text-text-primary shadow-lg backdrop-blur-sm transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
+                className="absolute right-1 sm:right-4 top-1/2 z-30 -translate-y-1/2 inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-border-emphasis bg-bg-secondary/90 text-text-primary shadow-lg backdrop-blur-sm transition-colors hover:border-accent-ink hover:bg-bg-elevated cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
